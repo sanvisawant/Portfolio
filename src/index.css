@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --color-deep: #211b42;
+  --color-secondary: #30285b;
+  --color-primary: #6259a8;
+  --color-periwinkle: #8179cf;
+  --color-lavender: #b1aaf0;
+  --color-light-accent: #e4e0ff;
+  --color-main-text: #f5f2ff;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #211b42;
+    color: #f5f2ff;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Soft neumorphic & glassmorphism surface primitives */
+.surface-glass {
+  background: linear-gradient(
+    135deg,
+    rgba(48, 40, 91, 0.72) 0%,
+    rgba(33, 27, 66, 0.58) 100%
+  );
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(228, 224, 255, 0.16);
+  box-shadow:
+    0 20px 45px -15px rgba(13, 9, 32, 0.72),
+    0 0 28px -8px rgba(177, 170, 240, 0.2),
+    inset 0 1px 0 0 rgba(228, 224, 255, 0.24),
+    inset 0 -1px 0 0 rgba(98, 89, 168, 0.2);
+}
+
+.surface-neumorphic {
+  background: linear-gradient(145deg, #352c65 0%, #27204d 100%);
+  border: 1px solid rgba(228, 224, 255, 0.12);
+  box-shadow:
+    12px 12px 28px rgba(14, 10, 34, 0.68),
+    -8px -8px 22px rgba(98, 89, 168, 0.18),
+    inset 0 1px 1px rgba(228, 224, 255, 0.18);
+}
+
+.surface-neumorphic-inset {
+  background: linear-gradient(145deg, #241d48 0%, #2e2658 100%);
+  border: 1px solid rgba(177, 170, 240, 0.12);
+  box-shadow:
+    inset 6px 6px 14px rgba(13, 9, 32, 0.65),
+    inset -4px -4px 12px rgba(98, 89, 168, 0.16);
+}
+
+.btn-primary-glow {
+  background: linear-gradient(135deg, #8179cf 0%, #6259a8 100%);
+  border: 1px solid rgba(228, 224, 255, 0.32);
+  box-shadow:
+    0 14px 30px -10px rgba(129, 121, 207, 0.65),
+    0 0 24px -6px rgba(177, 170, 240, 0.45),
+    inset 0 1px 1px rgba(245, 242, 255, 0.4);
+}
+
+.btn-primary-glow:hover {
+  box-shadow:
+    0 18px 36px -8px rgba(177, 170, 240, 0.68),
+    0 0 34px -4px rgba(228, 224, 255, 0.45),
+    inset 0 1px 1px rgba(245, 242, 255, 0.55);
+}
+
+.btn-secondary-glass {
+  background: linear-gradient(
+    145deg,
+    rgba(48, 40, 91, 0.78) 0%,
+    rgba(33, 27, 66, 0.72) 100%
+  );
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(177, 170, 240, 0.28);
+  box-shadow:
+    8px 10px 24px rgba(13, 9, 32, 0.55),
+    -4px -4px 14px rgba(98, 89, 168, 0.14),
+    inset 0 1px 0 rgba(228, 224, 255, 0.22);
+}
+
+.btn-secondary-glass:hover {
+  border-color: rgba(228, 224, 255, 0.48);
+  box-shadow:
+    10px 14px 30px rgba(13, 9, 32, 0.65),
+    0 0 24px -6px rgba(177, 170, 240, 0.35),
+    inset 0 1px 0 rgba(228, 224, 255, 0.35);
+}
+
+.text-lavender-gradient {
+  background: linear-gradient(135deg, #f5f2ff 0%, #e4e0ff 38%, #b1aaf0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Architectural dot-matrix texture (not a starfield) */
+.bg-architectural-grid {
+  background-image: radial-gradient(
+    rgba(177, 170, 240, 0.16) 1px,
+    transparent 1px
+  );
+  background-size: 28px 28px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
