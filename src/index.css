@@ -119,6 +119,46 @@
   background-size: 28px 28px;
 }
 
+/* Section 2+ Lavender glass & quote surfaces */
+.surface-lavender-card {
+  background: linear-gradient(
+    145deg,
+    rgba(98, 89, 168, 0.24) 0%,
+    rgba(48, 40, 91, 0.66) 55%,
+    rgba(33, 27, 66, 0.78) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(177, 170, 240, 0.22);
+  box-shadow:
+    0 22px 46px -18px rgba(13, 9, 32, 0.74),
+    0 0 26px -10px rgba(177, 170, 240, 0.18),
+    inset 0 1px 0 0 rgba(228, 224, 255, 0.24);
+}
+
+.surface-lavender-card:hover {
+  border-color: rgba(228, 224, 255, 0.4);
+  box-shadow:
+    0 26px 52px -16px rgba(13, 9, 32, 0.8),
+    0 0 34px -8px rgba(177, 170, 240, 0.32),
+    inset 0 1px 0 0 rgba(228, 224, 255, 0.34);
+}
+
+.surface-quote-card {
+  background: linear-gradient(
+    135deg,
+    rgba(129, 121, 207, 0.2) 0%,
+    rgba(48, 40, 91, 0.72) 52%,
+    rgba(33, 27, 66, 0.84) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(228, 224, 255, 0.2);
+  box-shadow:
+    0 24px 48px -18px rgba(13, 9, 32, 0.75),
+    inset 0 1px 0 0 rgba(228, 224, 255, 0.25);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
