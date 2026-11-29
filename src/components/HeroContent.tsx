@@ -1,37 +1,52 @@
 import { useState } from 'react'
-import { motion, type Variants } from 'motion/react'
+import { motion, useReducedMotion, type Variants } from 'motion/react'
 import { ArrowUpRight, Download, Github, Linkedin } from 'lucide-react'
+import {
+  EASE_OUT_EXPO,
+  letterContainerVariants,
+  letterItemVariants,
+} from '../lib/motion'
 
 const containerVariants: Variants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.09,
+      staggerChildren: 0.1,
       delayChildren: 0.12,
     },
   },
 }
 
 const itemVariants: Variants = {
-  hidden: { opacity: 0, y: 22 },
+  hidden: { opacity: 0, y: 22, filter: 'blur(6px)' },
   visible: {
     opacity: 1,
     y: 0,
+    filter: 'blur(0px)',
     transition: {
       duration: 0.65,
-      ease: [0.22, 1, 0.36, 1],
+      ease: EASE_OUT_EXPO,
     },
   },
 }
 
+const FIRST_NAME = 'SANVI'.split('')
+const LAST_NAME = 'SAWANT'.split('')
+
 export function HeroContent() {
   const [resumeHint, setResumeHint] = useState(false)
+  const prefersReducedMotion = useReducedMotion()
 
   const handleExploreClick = () => {
     const projectsEl = document.getElementById('projects')
     if (projectsEl) {
       projectsEl.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      return
+    }
+    const aboutEl = document.getElementById('about')
+    if (aboutEl) {
+      aboutEl.scrollIntoView({ behavior: 'smooth', block: 'start' })
       return
     }
     const cueEl = document.getElementById('hero-next-cue')
@@ -79,20 +94,58 @@ export function HeroContent() {
         </span>
       </motion.div>
 
-      {/* Main Heading — Dominant Name */}
-      <motion.h1
-        variants={itemVariants}
+      {/* Main Heading — Letter-by-letter staggered reveal */}
+      <h1
+        aria-label="SANVI SAWANT"
         className="font-display text-5xl leading-[0.96] font-bold tracking-[-0.03em] text-[#F5F2FF] sm:text-6xl xl:text-[4.5rem]"
       >
-        SANVI{' '}
-        <span className="text-lavender-gradient relative inline-block">
-          SAWANT
-          <span
+        {prefersReducedMotion ? (
+          <>
+            SANVI{' '}
+            <span className="text-lavender-gradient relative inline-block">
+              SAWANT
+            </span>
+          </>
+        ) : (
+          <motion.span
             aria-hidden="true"
-            className="absolute -bottom-1 left-0 h-[3px] w-2/5 rounded-full bg-gradient-to-r from-[#B1AAF0] to-transparent opacity-75"
-          />
-        </span>
-      </motion.h1>
+            variants={letterContainerVariants}
+            initial="hidden"
+            animate="visible"
+            className="inline-flex flex-wrap gap-x-4"
+          >
+            <span className="inline-flex">
+              {FIRST_NAME.map((char, index) => (
+                <motion.span
+                  key={`first-${index}`}
+                  variants={letterItemVariants}
+                  className="inline-block"
+                >
+                  {char}
+                </motion.span>
+              ))}
+            </span>
+            <span className="relative inline-flex">
+              {LAST_NAME.map((char, index) => (
+                <motion.span
+                  key={`last-${index}`}
+                  variants={letterItemVariants}
+                  className="text-lavender-gradient inline-block"
+                >
+                  {char}
+                </motion.span>
+              ))}
+              <motion.span
+                initial={{ scaleX: 0, opacity: 0 }}
+                animate={{ scaleX: 1, opacity: 0.75 }}
+                transition={{ duration: 0.7, delay: 0.62, ease: EASE_OUT_EXPO }}
+                style={{ originX: 0 }}
+                className="absolute -bottom-1 left-0 h-[3px] w-2/5 rounded-full bg-gradient-to-r from-[#B1AAF0] to-transparent"
+              />
+            </span>
+          </motion.span>
+        )}
+      </h1>
 
       {/* Headline */}
       <motion.h2
@@ -128,8 +181,8 @@ export function HeroContent() {
         <motion.button
           type="button"
           onClick={handleExploreClick}
-          whileHover={{ y: -2, scale: 1.015 }}
-          whileTap={{ scale: 0.985 }}
+          whileHover={prefersReducedMotion ? undefined : { y: -2, scale: 1.02 }}
+          whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
           className="btn-primary-glow group inline-flex cursor-pointer items-center gap-2.5 rounded-2xl px-6 py-3.5 text-sm font-semibold text-[#F5F2FF] transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E4E0FF]"
         >
           <span>Explore My Work</span>
@@ -139,8 +192,8 @@ export function HeroContent() {
         <motion.button
           type="button"
           onClick={handleResumeClick}
-          whileHover={{ y: -2, scale: 1.015 }}
-          whileTap={{ scale: 0.985 }}
+          whileHover={prefersReducedMotion ? undefined : { y: -2, scale: 1.02 }}
+          whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
           className="btn-secondary-glass group inline-flex cursor-pointer items-center gap-2.5 rounded-2xl px-6 py-3.5 text-sm font-semibold text-[#E4E0FF] transition-all duration-300 hover:text-[#F5F2FF] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B1AAF0]"
         >
           <Download className="h-4 w-4 text-[#B1AAF0] transition-transform duration-300 group-hover:translate-y-0.5" />
@@ -148,7 +201,7 @@ export function HeroContent() {
         </motion.button>
       </motion.div>
 
-      {/* Optional inline feedback when resume file is not yet attached */}
+      {/* Inline feedback when resume file is not yet attached */}
       {resumeHint && (
         <motion.p
           initial={{ opacity: 0, y: 6 }}
@@ -181,8 +234,8 @@ export function HeroContent() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Sanvi Sawant on GitHub"
-            whileHover={{ y: -2 }}
-            whileTap={{ scale: 0.95 }}
+            whileHover={prefersReducedMotion ? undefined : { y: -2 }}
+            whileTap={prefersReducedMotion ? undefined : { scale: 0.95 }}
             className="surface-neumorphic flex h-10 w-10 items-center justify-center rounded-xl text-[#E4E0FF]/85 transition-colors duration-200 hover:border-[#B1AAF0]/45 hover:text-[#F5F2FF] hover:shadow-[0_0_20px_-4px_rgba(177,170,240,0.5)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B1AAF0]"
           >
             <Github className="h-4 w-4" />
@@ -192,8 +245,8 @@ export function HeroContent() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Sanvi Sawant on LinkedIn"
-            whileHover={{ y: -2 }}
-            whileTap={{ scale: 0.95 }}
+            whileHover={prefersReducedMotion ? undefined : { y: -2 }}
+            whileTap={prefersReducedMotion ? undefined : { scale: 0.95 }}
             className="surface-neumorphic flex h-10 w-10 items-center justify-center rounded-xl text-[#E4E0FF]/85 transition-colors duration-200 hover:border-[#B1AAF0]/45 hover:text-[#F5F2FF] hover:shadow-[0_0_20px_-4px_rgba(177,170,240,0.5)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B1AAF0]"
           >
             <Linkedin className="h-4 w-4" />

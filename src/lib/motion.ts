@@ -74,3 +74,30 @@ export const staggerItemVariants: Variants = {
     },
   },
 }
+
+export const letterContainerVariants: Variants = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.032,
+      delayChildren: 0.14,
+    },
+  },
+}
+
+export const letterItemVariants: Variants = {
+  hidden: {
+    opacity: 0,
+    y: 26,
+    filter: 'blur(6px)',
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    filter: 'blur(0px)',
+    transition: {
+      duration: 0.55,
+      ease: EASE_OUT_EXPO,
+    },
+  },
+}

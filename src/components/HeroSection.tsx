@@ -1,4 +1,5 @@
-import { motion, useReducedMotion } from 'motion/react'
+import { useRef } from 'react'
+import { motion, useReducedMotion, useScroll, useSpring } from 'motion/react'
 import { ChevronDown } from 'lucide-react'
 import { Navbar } from './Navbar'
 import { HeroBackground } from './HeroBackground'
@@ -6,7 +7,19 @@ import { HeroContent } from './HeroContent'
 import { HeroVisual } from './HeroVisual'
 
 export function HeroSection() {
+  const sectionRef = useRef<HTMLElement>(null)
   const prefersReducedMotion = useReducedMotion()
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start start', 'end start'],
+  })
+
+  const smoothScroll = useSpring(scrollYProgress, {
+    stiffness: 95,
+    damping: 24,
+    mass: 0.45,
+  })
 
   const handleScrollDown = () => {
     const aboutEl = document.getElementById('about')
@@ -17,35 +30,36 @@ export function HeroSection() {
 
   return (
     <section
+      ref={sectionRef}
       id="home"
       aria-label="Hero introduction"
       className="relative flex min-h-screen flex-col justify-between overflow-x-clip"
     >
-      <HeroBackground />
+      <HeroBackground scrollProgress={smoothScroll} />
       <Navbar />
 
       {/* Main Asymmetric Two-Column Hero Container */}
       <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 items-center px-5 pt-28 pb-16 sm:px-8 lg:px-10 lg:pt-32 lg:pb-20">
-        <div className="grid w-full grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-8">
-          {/* Left Side — Introduction & CTAs (wider asymmetric editorial rhythm) */}
-          <div className="lg:col-span-6 xl:col-span-6">
+        <div className="grid w-full grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-8">
+          {/* Left Side — Introduction & CTAs */}
+          <div className="lg:col-span-6">
             <HeroContent />
           </div>
 
-          {/* Right Side — Layered 3D Geometric & Glass UI Visual */}
-          <div className="lg:col-span-6 xl:col-span-6">
-            <HeroVisual />
+          {/* Right Side — 3D AI Neural Network & Holographic UI */}
+          <div className="lg:col-span-6">
+            <HeroVisual scrollProgress={smoothScroll} />
           </div>
         </div>
       </div>
 
-      {/* Smooth Transition Cue into Next Section */}
+      {/* Smooth Transition Cue into Section 2 */}
       <motion.div
         id="hero-next-cue"
-        initial={{ opacity: 0, y: 10 }}
+        initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7, delay: 0.75, ease: [0.22, 1, 0.36, 1] }}
-        className="relative z-10 pb-7 text-center"
+        transition={{ duration: 0.7, delay: 0.78, ease: [0.22, 1, 0.36, 1] }}
+        className="relative z-10 pb-8 text-center"
       >
         <button
           type="button"
